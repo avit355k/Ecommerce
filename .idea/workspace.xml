@@ -6,9 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="faf3c8f1-3c56-436b-b552-e272138e05e9" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/admin/src/App.css" beforeDir="false" afterPath="$PROJECT_DIR$/admin/src/App.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/admin/src/pages/Dashboard/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/admin/src/pages/Dashboard/index.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/routes/Dashboard.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/routes/Dashboard.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -97,7 +94,8 @@
       <workItem from="1775653544548" duration="4561000" />
       <workItem from="1775666679875" duration="3069000" />
       <workItem from="1775745414150" duration="4218000" />
-      <workItem from="1775888763961" duration="4266000" />
+      <workItem from="1775888763961" duration="4471000" />
+      <workItem from="1777996503527" duration="38000" />
     </task>
     <servers />
   </component>
@@ -125,25 +123,21 @@
         <line-breakpoint enabled="true" type="javascript">
           <url>file://$PROJECT_DIR$/admin/src/pages/Dashboard/index.js</url>
           <line>29</line>
-          <properties lambdaOrdinal="-1" />
           <option name="timeStamp" value="5" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="javascript">
           <url>file://$PROJECT_DIR$/backend/routes/Dashboard.js</url>
           <line>12</line>
-          <properties lambdaOrdinal="-1" />
           <option name="timeStamp" value="6" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="javascript">
           <url>file://$PROJECT_DIR$/admin/src/pages/Dashboard/component/RecentOrder.jsx</url>
           <line>65</line>
-          <properties lambdaOrdinal="-1" />
           <option name="timeStamp" value="7" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="javascript">
           <url>file://$PROJECT_DIR$/admin/src/pages/Dashboard/component/RecentOrder.jsx</url>
           <line>24</line>
-          <properties lambdaOrdinal="-1" />
           <option name="timeStamp" value="8" />
         </line-breakpoint>
       </breakpoints>

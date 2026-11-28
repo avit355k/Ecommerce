@@ -5,6 +5,11 @@ const Product = require("../models/product");
 const ProductVariant = require("../models/ProductVariant");
 const Category = require("../models/category");
 
+const { aiProductSearch } = require("../controllers/aiSearchController");
+
+
+//AI SEMANTIC PRODUCT SEARCH
+router.get("/ai-search", aiProductSearch);
 
 // GET /api/products/search
 router.get("/results", async (req, res) => {
@@ -28,28 +33,28 @@ router.get("/results", async (req, res) => {
         // Keyword search (safe regex instead of $text)
         if (keyword && keyword.trim() !== "") {
             productQuery.$or = [
-                {name: {$regex: keyword, $options: "i"}},
-                {brand: {$regex: keyword, $options: "i"}},
-                {description: {$regex: keyword, $options: "i"}}
+                { name: { $regex: keyword, $options: "i" } },
+                { brand: { $regex: keyword, $options: "i" } },
+                { description: { $regex: keyword, $options: "i" } }
             ];
         }
 
         // Category filter
         if (category) {
             const categories = category.split(",");
-            productQuery.category = {$in: categories};
+            productQuery.category = { $in: categories };
         }
 
         // Brand filter
         if (brand) {
             const brands = brand.split(",");
-            productQuery.brand = {$in: brands};
+            productQuery.brand = { $in: brands };
         }
 
         // Rating filter
         if (rating) {
             const ratings = rating.split(",").map(Number);
-            productQuery.averageRating = {$gte: Math.min(...ratings)};
+            productQuery.averageRating = { $gte: Math.min(...ratings) };
         }
 
         // Fetch products first
@@ -68,7 +73,7 @@ router.get("/results", async (req, res) => {
 
         //  Variant Query
         const variantQuery = {
-            product: {$in: productIds},
+            product: { $in: productIds },
             isActive: true
         };
 
@@ -81,13 +86,13 @@ router.get("/results", async (req, res) => {
 
         //  Stock filter
         if (inStock === "true") {
-            variantQuery.countInStock = {$gt: 0};
+            variantQuery.countInStock = { $gt: 0 };
         }
 
         //  Dynamic attributes
         Object.keys(attributes).forEach(key => {
             const values = attributes[key].split(",");
-            variantQuery[`attributes.${key}`] = {$in: values};
+            variantQuery[`attributes.${key}`] = { $in: values };
         });
         const variants = await ProductVariant.find(variantQuery).lean();
 
@@ -172,17 +177,17 @@ router.get("/results", async (req, res) => {
 // GET /api/products/suggestions
 router.get("/suggestions", async (req, res) => {
     try {
-        const {keyword} = req.query;
+        const { keyword } = req.query;
 
         if (!keyword || keyword.trim().length < 2) {
-            return res.json({success: true, suggestions: []});
+            return res.json({ success: true, suggestions: [] });
         }
 
         const products = await Product.find({
             $or: [
-                {name: {$regex: keyword, $options: "i"}},
-                {brand: {$regex: keyword, $options: "i"}},
-                {description: {$regex: keyword, $options: "i"}}
+                { name: { $regex: keyword, $options: "i" } },
+                { brand: { $regex: keyword, $options: "i" } },
+                { description: { $regex: keyword, $options: "i" } }
             ]
         })
             .select("name slug description brand images category")
@@ -197,22 +202,22 @@ router.get("/suggestions", async (req, res) => {
 
     } catch (error) {
         console.error(error);
-        res.status(500).json({message: "Suggestion failed", error: error.message});
+        res.status(500).json({ message: "Suggestion failed", error: error.message });
     }
 });
 
 // get Filters
 router.get("/filters", async (req, res) => {
     try {
-        const {keyword} = req.query;
+        const { keyword } = req.query;
 
         const productQuery = {};
 
         if (keyword && keyword.trim() !== "") {
             productQuery.$or = [
-                {name: {$regex: keyword, $options: "i"}},
-                {brand: {$regex: keyword, $options: "i"}},
-                {description: {$regex: keyword, $options: "i"}}
+                { name: { $regex: keyword, $options: "i" } },
+                { brand: { $regex: keyword, $options: "i" } },
+                { description: { $regex: keyword, $options: "i" } }
             ];
         }
 
@@ -223,7 +228,7 @@ router.get("/filters", async (req, res) => {
                 success: true,
                 categories: [],
                 brands: [],
-                priceRange: {min: 0, max: 0},
+                priceRange: { min: 0, max: 0 },
                 ratings: [5, 4, 3, 2, 1],
                 attributes: {},
                 inStockAvailable: false
@@ -233,7 +238,7 @@ router.get("/filters", async (req, res) => {
         const productIds = products.map(p => p._id);
 
         const variants = await ProductVariant.find({
-            product: {$in: productIds},
+            product: { $in: productIds },
             isActive: true
         }).lean();
 
@@ -242,7 +247,7 @@ router.get("/filters", async (req, res) => {
         ];
 
         const categories = await Category.find({
-            _id: {$in: products.map(p => p.category)}
+            _id: { $in: products.map(p => p.category) }
         }).select("_id name slug").lean();
 
         const prices = variants.map(v => v.price);

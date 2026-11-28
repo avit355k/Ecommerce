@@ -1,8 +1,10 @@
+
 import {useEffect, useRef, useState} from "react";
 import {useNavigate} from "react-router-dom";
 
 import Button from '@mui/material/Button';
-import {FaSearch} from "react-icons/fa";
+
+import { RiSearchAiLine } from "react-icons/ri";
 
 import API from "../../../Services/api";
 
@@ -16,7 +18,7 @@ const SearchBox = () => {
     const navigate = useNavigate();
     const wrapperRef = useRef();
 
-    //Debounce Search
+    // Debounce Search
     useEffect(() => {
         const delayDebounce = setTimeout(() => {
             if (keyword.trim().length >= 2) {
@@ -30,11 +32,13 @@ const SearchBox = () => {
         return () => clearTimeout(delayDebounce);
     }, [keyword]);
 
-    //get suggestions
+    // Get suggestions
     const fetchSuggestions = async () => {
         try {
             setLoading(true);
-            const {data} = await API.get(`/api/search/suggestions?keyword=${keyword}`);
+            const {data} = await API.get(
+                `/api/search/suggestions?keyword=${encodeURIComponent(keyword.trim())}`
+            );
 
             if (data.success) {
                 setSuggestions(data.suggestions);
@@ -46,8 +50,9 @@ const SearchBox = () => {
         } finally {
             setLoading(false);
         }
-    }
-    //Click Outside to Close
+    };
+
+    // Click Outside to Close
     useEffect(() => {
         const handleClickOutside = (event) => {
             if (wrapperRef.current && !wrapperRef.current.contains(event.target)) {
@@ -64,10 +69,19 @@ const SearchBox = () => {
         setKeyword("");
         navigate(`/product/${_id}`);
     };
-    //handle submit
+
+    // Enter key -> Normal Search
     const handleSearchSubmit = () => {
         if (keyword.trim()) {
-            navigate(`/search?keyword=${keyword}`);
+            navigate(`/search?keyword=${encodeURIComponent(keyword.trim())}`);
+            setShowDropdown(false);
+        }
+    };
+
+    // Search icon click -> AI Search
+    const handleAISearch = () => {
+        if (keyword.trim()) {
+            navigate(`/ai-search?keyword=${encodeURIComponent(keyword.trim())}`);
             setShowDropdown(false);
         }
     };
@@ -83,12 +97,26 @@ const SearchBox = () => {
                     onFocus={() => keyword.length >= 2 && setShowDropdown(true)}
                     onKeyDown={(e) => {
                         if (e.key === "Enter") {
+                            e.preventDefault();
                             handleSearchSubmit();
                         }
                     }}
                 />
 
-                <Button onClick={handleSearchSubmit}> <FaSearch/></Button>
+                <Button onClick={handleAISearch}>
+                    <RiSearchAiLine className="ai-search-icon"/>
+                </Button>
+
+                {/* Gradient definition for the icon */}
+<svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
+    <defs>
+        <linearGradient id="aiSearchGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#7c3aed" />
+            <stop offset="50%" stopColor="#ec4899" />
+            <stop offset="100%" stopColor="#06b6d4" />
+        </linearGradient>
+    </defs>
+</svg>
 
                 {/* Suggestions dropdown */}
                 {showDropdown && suggestions.length > 0 && (
@@ -109,8 +137,8 @@ const SearchBox = () => {
                                 <div className="info">
                                     <h6>{item.name}</h6>
                                     <span className="text-muted">
-                                    in {item.category?.name}
-                                </span>
+                                        in {item.category?.name}
+                                    </span>
                                 </div>
                             </div>
                         ))}

@@ -1,12 +1,12 @@
-import React, {useEffect, useState} from "react";
-import {useParams} from "react-router-dom";
-import {FaStar} from "react-icons/fa";
-import {FiDownload, FiHome, FiUser} from "react-icons/fi";
+import React, { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import { FaStar } from "react-icons/fa";
+import { FiDownload, FiHome, FiUser } from "react-icons/fi";
 import API from "../../Services/api";
 
 const OrderDetails = () => {
 
-    const {id} = useParams();
+    const { id } = useParams();
     const [order, setOrder] = useState(null);
     const [rating, setRating] = useState(0);
     const [reviewTitle, setReviewTitle] = useState("");
@@ -78,6 +78,7 @@ const OrderDetails = () => {
     };
 
     // Submit/ Update rating Review
+
     const handleSubmitReview = async () => {
         if (rating === 0) {
             alert("Please select rating");
@@ -235,9 +236,9 @@ const OrderDetails = () => {
                                             className={`star 
                                                         ${star <= rating ? "active" : ""} 
                                                              ${rating <= 2 ? "low" :
-                                                rating === 3 ? "medium" :
-                                                    rating >= 4 ? "high" : ""
-                                            }`}
+                                                    rating === 3 ? "medium" :
+                                                        rating >= 4 ? "high" : ""
+                                                }`}
                                             onClick={() => setRating(star)}
                                         />
                                     ))}
@@ -246,13 +247,13 @@ const OrderDetails = () => {
                                 <h6 className="mb-3">Review this product</h6>
 
                                 <div className="mb-3">
-                                <textarea
-                                    className="form-control review-textarea"
-                                    rows="4"
-                                    placeholder="Write your review here..."
-                                    value={reviewDescription}
-                                    onChange={(e) => setReviewDescription(e.target.value)}
-                                ></textarea>
+                                    <textarea
+                                        className="form-control review-textarea"
+                                        rows="4"
+                                        placeholder="Write your review here..."
+                                        value={reviewDescription}
+                                        onChange={(e) => setReviewDescription(e.target.value)}
+                                    ></textarea>
                                 </div>
 
                                 <div className="mb-3">
@@ -266,7 +267,7 @@ const OrderDetails = () => {
                                 </div>
 
                                 <button className="btn btn-warning px-4" onClick={handleSubmitReview}
-                                        disabled={loading}
+                                    disabled={loading}
                                 >
                                     {loading ? "Submitting..." : alreadyReviewed ? "Update Review" : "Submit"}
                                 </button>
@@ -286,11 +287,11 @@ const OrderDetails = () => {
                             <div className="delivery-info">
 
                                 <p className="mb-2 text-muted">
-                                    <FiHome className="mr-2 icon"/>
+                                    <FiHome className="mr-2 icon" />
                                     {order.shippingAddress?.addressLine}, {order.shippingAddress?.city}
                                 </p>
                                 <p className="mb-2">
-                                    <FiUser className="mr-2 icon"/>
+                                    <FiUser className="mr-2 icon" />
                                     <strong className="mr-2">{order.shippingAddress?.fullName}</strong>
                                     {order.shippingAddress?.phone}
                                 </p>
@@ -313,7 +314,7 @@ const OrderDetails = () => {
                                     onClick={downloadInvoice}
                                     className="invoice-btn w-100"
                                 >
-                                    <FiDownload className="mr-2"/>
+                                    <FiDownload className="mr-2" />
                                     Download Invoice
                                 </button>
                             )}

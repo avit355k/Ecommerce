@@ -1,8 +1,8 @@
 import './App.css';
-import {BrowserRouter, Route, Routes} from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Home from './pages/Home';
 import Header from './components/Header/index';
-import {createContext, useEffect, useState} from 'react';
+import { createContext, useEffect, useState } from 'react';
 import axios from 'axios';
 import API from "./Services/api";
 
@@ -20,6 +20,7 @@ import OrderDetails from "./pages/OrderDetails";
 import MyWishlist from "./pages/MyWishlist";
 import SearchResult from "./pages/SearchResult";
 import ManageAddress from "./pages/ManageAddress";
+import AiSearchResult from './pages/SearchResult/AiSearchResult/AiSearchResult';
 
 
 const mycontext = createContext();
@@ -114,7 +115,7 @@ function App() {
         }
 
         try {
-            await API.post("/api/wishlist/add", {productId});
+            await API.post("/api/wishlist/add", { productId });
         } catch (error) {
             console.error("Wishlist update failed:", error);
             console.log(error);
@@ -131,26 +132,27 @@ function App() {
                     setCartData, wishlistItems, wishlistLoaded, toggleWishlist
                 }}>
                 {
-                    isHeaderFooterVisible && <Header/>
+                    isHeaderFooterVisible && <Header />
                 }
                 <Routes>
-                    <Route path="/" exact={true} element={<Home/>}/>
-                    <Route path="/category/:slug" exact={true} element={<Listings/>}/>
-                    <Route path="/product/:id" exact={true} element={<ProductDetails/>}/>
-                    <Route path="/search" element={<SearchResult/>}/>
-                    <Route path="/cart" exact={true} element={<Cart/>}/>
-                    <Route path="/checkout" exact={true} element={<Checkout/>}/>
-                    <Route path="/order-success" element={<OrderSuccess/>}/>
-                    <Route path="/my-account" exact={true} element={<MyAccount/>}/>
-                    <Route path="/my-account/orders" exact={true} element={<MyOrders/>}/>
-                    <Route path="/my-account/orders/order-details/:id" exact={true} element={<OrderDetails/>}/>
-                    <Route path="/my-account/wishlist" exact={true} element={<MyWishlist/>}/>
-                    <Route path="/my-account/addresses" exact={true} element={<ManageAddress/>}/>
-                    <Route path="/signIn" exact={true} element={<SignIn/>}/>
-                    <Route path="/signUp" exact={true} element={<SignUp/>}/>
+                    <Route path="/" exact={true} element={<Home />} />
+                    <Route path="/category/:slug" exact={true} element={<Listings />} />
+                    <Route path="/product/:id" exact={true} element={<ProductDetails />} />
+                    <Route path="/search" element={<SearchResult />} />
+                    <Route path="/ai-search" element={<AiSearchResult />} />
+                    <Route path="/cart" exact={true} element={<Cart />} />
+                    <Route path="/checkout" exact={true} element={<Checkout />} />
+                    <Route path="/order-success" element={<OrderSuccess />} />
+                    <Route path="/my-account" exact={true} element={<MyAccount />} />
+                    <Route path="/my-account/orders" exact={true} element={<MyOrders />} />
+                    <Route path="/my-account/orders/order-details/:id" exact={true} element={<OrderDetails />} />
+                    <Route path="/my-account/wishlist" exact={true} element={<MyWishlist />} />
+                    <Route path="/my-account/addresses" exact={true} element={<ManageAddress />} />
+                    <Route path="/signIn" exact={true} element={<SignIn />} />
+                    <Route path="/signUp" exact={true} element={<SignUp />} />
                 </Routes>
                 {
-                    isHeaderFooterVisible && <Footer/>
+                    isHeaderFooterVisible && <Footer />
                 }
 
             </mycontext.Provider>
@@ -160,4 +162,4 @@ function App() {
 }
 
 export default App;
-export {mycontext};
+export { mycontext };

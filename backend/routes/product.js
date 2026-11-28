@@ -8,8 +8,9 @@ const Rating = require("../models/Rating");
 const Review = require("../models/Review");
 
 
-const {uploadMultiple} = require("../middlewares/multer");
-const {uploadMultipleImages, deleteImage} = require("../utils/cloudinary");
+const { uploadMultiple } = require("../middlewares/multer");
+const { uploadMultipleImages, deleteImage } = require("../utils/cloudinary");
+const { syncProductEmbedding } = require("../services/productEmbedding.service");
 
 
 //create new products
@@ -25,16 +26,16 @@ router.post("/create", uploadMultiple, async (req, res) => {
         } = req.body;
 
         if (!name || !category) {
-            return res.status(400).json({success: false, message: "Required fields missing"});
+            return res.status(400).json({ success: false, message: "Required fields missing" });
         }
 
         const cat = await Category.findById(category);
         if (!cat) {
-            return res.status(400).json({success: false, message: "Invalid category"});
+            return res.status(400).json({ success: false, message: "Invalid category" });
         }
 
         if (!req.files || req.files.length === 0) {
-            return res.status(400).json({success: false, message: "At least one image required"});
+            return res.status(400).json({ success: false, message: "At least one image required" });
         }
 
         const images = await uploadMultipleImages(req.files, "products");
@@ -51,10 +52,21 @@ router.post("/create", uploadMultiple, async (req, res) => {
         });
 
         const saved = await product.save();
-        res.status(201).json({success: true, data: saved});
+
+        try {
+            await syncProductEmbedding(saved._id);
+            console.log("Product embedding generated successfully");
+        } catch (embeddingError) {
+            console.error(
+                "Product created, but embedding generation failed:",
+                embeddingError.message
+            );
+        }
+
+        res.status(201).json({ success: true, data: saved });
 
     } catch (err) {
-        res.status(500).json({success: false, error: err.message});
+        res.status(500).json({ success: false, error: err.message });
     }
 });
 
@@ -70,7 +82,7 @@ router.get("/", async (req, res) => {
             data: products
         });
     } catch (error) {
-        res.status(500).json({success: false, error: error.message});
+        res.status(500).json({ success: false, error: error.message });
     }
 });
 
@@ -81,12 +93,12 @@ router.get("/:id", async (req, res) => {
             .populate("category", "name slug");
 
         if (!product) {
-            return res.status(404).json({success: false, message: "Product not found"});
+            return res.status(404).json({ success: false, message: "Product not found" });
         }
 
-        res.status(200).json({success: true, data: product});
+        res.status(200).json({ success: true, data: product });
     } catch (error) {
-        res.status(500).json({success: false, error: error.message});
+        res.status(500).json({ success: false, error: error.message });
     }
 });
 
@@ -96,7 +108,7 @@ router.put("/:id", uploadMultiple, async (req, res) => {
         const product = await Product.findById(req.params.id);
 
         if (!product) {
-            return res.status(404).json({success: false, message: "Product not found"});
+            return res.status(404).json({ success: false, message: "Product not found" });
         }
 
         if (req.body.name) {
@@ -107,7 +119,7 @@ router.put("/:id", uploadMultiple, async (req, res) => {
         if (req.body.category) {
             const categoryExists = await Category.findById(req.body.category);
             if (!categoryExists) {
-                return res.status(400).json({success: false, message: "Invalid category"});
+                return res.status(400).json({ success: false, message: "Invalid category" });
             }
             product.category = req.body.category;
         }
@@ -129,10 +141,20 @@ router.put("/:id", uploadMultiple, async (req, res) => {
 
         const updated = await product.save();
 
-        res.status(200).json({success: true, data: updated});
+        try {
+            await syncProductEmbedding(updated._id);
+            console.log("Product embedding updated successfully");
+        } catch (embeddingError) {
+            console.error(
+                "Product updated, but embedding regeneration failed:",
+                embeddingError.message
+            );
+        }
+
+        res.status(200).json({ success: true, data: updated });
 
     } catch (error) {
-        res.status(500).json({success: false, error: error.message});
+        res.status(500).json({ success: false, error: error.message });
     }
 });
 
@@ -142,7 +164,7 @@ router.delete("/:id", async (req, res) => {
         const product = await Product.findById(req.params.id);
 
         if (!product) {
-            return res.status(404).json({success: false, message: "Product not found"});
+            return res.status(404).json({ success: false, message: "Product not found" });
         }
 
         // delete all images
@@ -151,8 +173,8 @@ router.delete("/:id", async (req, res) => {
         }
 
         // delete ratings and reviews
-        await Rating.deleteMany({product: product._id});
-        await Review.deleteMany({product: product._id});
+        await Rating.deleteMany({ product: product._id });
+        await Review.deleteMany({ product: product._id });
 
         await product.deleteOne();
 
@@ -162,7 +184,7 @@ router.delete("/:id", async (req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({success: false, error: error.message});
+        res.status(500).json({ success: false, error: error.message });
     }
 });
 

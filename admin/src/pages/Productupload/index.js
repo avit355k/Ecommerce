@@ -1,6 +1,6 @@
-import React, {useEffect, useState} from "react";
+import React, { useEffect, useState } from "react";
 import Breadcrumbs from "@mui/material/Breadcrumbs";
-import {emphasize, styled} from "@mui/material/styles";
+import { emphasize, styled } from "@mui/material/styles";
 import Chip from "@mui/material/Chip";
 import Select from "@mui/material/Select";
 import MenuItem from "@mui/material/MenuItem";
@@ -8,14 +8,14 @@ import Button from '@mui/material/Button';
 import Autocomplete from "@mui/material/Autocomplete";
 import TextField from "@mui/material/TextField";
 
-import {IoCloseSharp, IoCloudUploadSharp} from "react-icons/io5";
-import {PiImageBrokenThin} from "react-icons/pi";
+import { IoCloseSharp, IoCloudUploadSharp } from "react-icons/io5";
+import { PiImageBrokenThin } from "react-icons/pi";
 import API from "../../services/api";
 
-import {LazyLoadImage} from 'react-lazy-load-image-component';
+import { LazyLoadImage } from 'react-lazy-load-image-component';
 import 'react-lazy-load-image-component/src/effects/blur.css';
 
-const StyledBreadcrumb = styled(Chip)(({theme}) => ({
+const StyledBreadcrumb = styled(Chip)(({ theme }) => ({
     backgroundColor: theme.palette.grey[100],
     height: theme.spacing(3),
     color: theme.palette.text.primary,
@@ -38,7 +38,7 @@ const Productupload = () => {
     const [description, setDescription] = useState("");
     const [brand, setBrand] = useState("");
 
-    const [specifications, setSpecifications] = useState([{field: "", value: ""}]);
+    const [specifications, setSpecifications] = useState([{ field: "", value: "" }]);
     const [images, setImages] = useState([]);
 
     // Fetch categories from API
@@ -75,7 +75,7 @@ const Productupload = () => {
 
     // Add a new specification input
     const addSpecification = () => {
-        setSpecifications([...specifications, {field: "", value: ""}]);
+        setSpecifications([...specifications, { field: "", value: "" }]);
     };
 
     // Handle specification change
@@ -109,7 +109,9 @@ const Productupload = () => {
             //  Convert specs array → object
 
             specifications.forEach((spec) => {
-                if (spec.field && spec.value) {
+                const field = spec.field?.trim();
+                const value = spec.value?.trim();
+                if (field && value) {
                     formData.append(
                         `productDetails[${spec.field}]`,
                         spec.value
@@ -122,7 +124,7 @@ const Productupload = () => {
             });
 
             const res = await API.post("/api/product/create", formData, {
-                headers: {"Content-Type": "multipart/form-data"}
+                headers: { "Content-Type": "multipart/form-data" }
             });
 
             console.log("Product created:", res.data);
@@ -133,7 +135,7 @@ const Productupload = () => {
             setBrand("");
             setCategoryVal("");
             setIsFeatured("");
-            setSpecifications([{field: "", value: ""}]);
+            setSpecifications([{ field: "", value: "" }]);
             setImages([]);
 
         } catch (error) {
@@ -150,9 +152,9 @@ const Productupload = () => {
                 <h5 className="mb-0">Product Upload</h5>
 
                 <Breadcrumbs className="ms-auto breadcrumb_">
-                    <StyledBreadcrumb label="Dashboard"/>
-                    <StyledBreadcrumb label="Products"/>
-                    <StyledBreadcrumb label="Product Upload"/>
+                    <StyledBreadcrumb label="Dashboard" />
+                    <StyledBreadcrumb label="Products" />
+                    <StyledBreadcrumb label="Product Upload" />
                 </Breadcrumbs>
             </div>
 
@@ -204,7 +206,7 @@ const Productupload = () => {
                                             setCategoryVal(newValue ? newValue._id : "");
                                         }}
                                         renderInput={(params) => (
-                                            <TextField {...params} label="Select Category"/>
+                                            <TextField {...params} label="Select Category" />
                                         )}
                                     />
 
@@ -273,7 +275,7 @@ const Productupload = () => {
                     {images.map((img, index) => (
                         <div key={index} className="uploadBox">
                             <span className="remove" onClick={() => removeImage(index)}>
-                                <IoCloseSharp/>
+                                <IoCloseSharp />
                             </span>
                             <div className="previewBox">
                                 <LazyLoadImage
@@ -287,13 +289,13 @@ const Productupload = () => {
 
                     {/* Upload Placeholder */}
                     <div className="uploadPlaceholder">
-                        <div className="icon"><PiImageBrokenThin/></div>
+                        <div className="icon"><PiImageBrokenThin /></div>
                         <p>image upload</p>
                         <input
                             type="file"
                             multiple
                             accept="image/*"
-                            style={{position: "absolute", opacity: 0, width: "100%", height: "100%", cursor: "pointer"}}
+                            style={{ position: "absolute", opacity: 0, width: "100%", height: "100%", cursor: "pointer" }}
                             onChange={handleImageChange}
                         />
                     </div>
@@ -301,7 +303,7 @@ const Productupload = () => {
 
                 {/* Publish Button */}
                 <Button variant="contained" className="publishBtn mt-4" onClick={handleSubmit}>
-                    <IoCloudUploadSharp className="mx-2"/> PUBLISH AND VIEW
+                    <IoCloudUploadSharp className="mx-2" /> PUBLISH AND VIEW
                 </Button>
             </div>
         </div>

@@ -34,7 +34,6 @@ const createUniqueSKU = async (product, attributes) => {
     return sku;
 };
 
-
 //Add Product Varient
 router.post("/product/:productId/add", async (req, res) => {
     try {
