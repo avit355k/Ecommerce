@@ -11,7 +11,7 @@ const allowedOrigins = [
     "http://localhost:3000",               // frontend local
     "http://localhost:3001",               // admin local
     "https://click-and-collect-ecommerce.vercel.app",     // live frontend
-    "https://click-and-collect-admin.netlify.app/"  //live admin
+    "https://click-and-collect-admin.netlify.app"  //live admin
 ];
 
 app.use(
