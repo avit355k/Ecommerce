@@ -1,8 +1,8 @@
-import React, {useEffect, useState} from "react";
-import {format} from "date-fns";
+import React, { useEffect, useState, useCallback } from "react";
+import { format } from "date-fns";
 
 import Breadcrumbs from "@mui/material/Breadcrumbs";
-import {emphasize, styled} from "@mui/material/styles";
+import { emphasize, styled } from "@mui/material/styles";
 import Chip from "@mui/material/Chip";
 import Button from "@mui/material/Button";
 import {
@@ -18,12 +18,12 @@ import {
     TextField,
 } from "@mui/material";
 
-import {DateRange} from "react-date-range";
-import {FaEdit} from "react-icons/fa";
+import { DateRange } from "react-date-range";
+import { FaEdit } from "react-icons/fa";
 
 import API from "../../services/api";
 
-const StyledBreadcrumb = styled(Chip)(({theme}) => ({
+const StyledBreadcrumb = styled(Chip)(({ theme }) => ({
     backgroundColor: theme.palette.grey[100],
     height: theme.spacing(3),
     color: theme.palette.text.primary,
@@ -55,7 +55,7 @@ const OrderList = () => {
     const [totalPages, setTotalPages] = useState(1);
 
     // ================= FETCH ORDERS =================
-    const fetchOrders = async () => {
+    const fetchOrders = useCallback(async () => {
         try {
             const res = await API.get("/api/order/all-orders", {
                 params: {
@@ -72,11 +72,11 @@ const OrderList = () => {
         } catch (error) {
             console.error("Error fetching orders", error);
         }
-    };
+    }, [OrderStatusBy, range, page]);
 
     useEffect(() => {
         fetchOrders();
-    }, [OrderStatusBy, range, page]);
+    }, [fetchOrders]);
 
     // ================= UPDATE ORDER =================
     const handleUpdate = async () => {
@@ -98,8 +98,8 @@ const OrderList = () => {
                 <h5 className="mb-0">Order List</h5>
 
                 <Breadcrumbs className="ms-auto">
-                    <StyledBreadcrumb label="Dashboard"/>
-                    <StyledBreadcrumb label="Order List"/>
+                    <StyledBreadcrumb label="Dashboard" />
+                    <StyledBreadcrumb label="Order List" />
                 </Breadcrumbs>
             </div>
 
@@ -148,7 +148,7 @@ const OrderList = () => {
                         />
 
                         {showPicker && (
-                            <div style={{position: "absolute", zIndex: 999}}>
+                            <div style={{ position: "absolute", zIndex: 999 }}>
                                 <DateRange
                                     editableDateInputs={true}
                                     onChange={(item) => setRange([item.selection])}
@@ -159,7 +159,7 @@ const OrderList = () => {
                                     variant="contained"
                                     size="small"
                                     onClick={() => setShowPicker(false)}
-                                    sx={{mt: 1}}
+                                    sx={{ mt: 1 }}
                                 >
                                     Apply
                                 </Button>
@@ -173,85 +173,84 @@ const OrderList = () => {
                 <div className="table-responsive mt-4">
                     <table className="table table-bordered align-middle">
                         <thead className="thead-dark">
-                        <tr>
-                            <th>UID</th>
-                            <th>ORDER ID</th>
-                            <th>PRODUCT</th>
-                            <th>TOTAL</th>
-                            <th>QTY</th>
-                            <th>STATUS</th>
-                            <th>ACTION</th>
-                        </tr>
+                            <tr>
+                                <th>UID</th>
+                                <th>ORDER ID</th>
+                                <th>PRODUCT</th>
+                                <th>TOTAL</th>
+                                <th>QTY</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
                         </thead>
 
                         <tbody>
-                        {orders.map((order, index) => (
-                            <tr key={order._id}>
-                                <td>{index + 1}</td>
-                                <td>{order._id}</td>
+                            {orders.map((order, index) => (
+                                <tr key={order._id}>
+                                    <td>{index + 1}</td>
+                                    <td>{order._id}</td>
 
-                                <td>
-                                    {order.items?.map((item) => (
-                                        <div key={item._id} className="d-flex productBox align-items-center">
-                                            <div className="imgWrapper">
-                                                <img
-                                                    src={
-                                                        item.product?.images?.[0]?.url ||
-                                                        "https://via.placeholder.com/60"
-                                                    }
-                                                    alt={item.product?.name}
-                                                    className="w-100"
-                                                />
+                                    <td>
+                                        {order.items?.map((item) => (
+                                            <div key={item._id} className="d-flex productBox align-items-center">
+                                                <div className="imgWrapper">
+                                                    <img
+                                                        src={
+                                                            item.product?.images?.[0]?.url ||
+                                                            "https://via.placeholder.com/60"
+                                                        }
+                                                        alt={item.product?.name}
+                                                        className="w-100"
+                                                    />
+                                                </div>
+                                                <div className="info ms-2">
+                                                    <h6>{item.product?.name}</h6>
+                                                </div>
                                             </div>
-                                            <div className="info ms-2">
-                                                <h6>{item.product?.name}</h6>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </td>
+                                        ))}
+                                    </td>
 
-                                <td>₹ {order.totalAmount}</td>
+                                    <td>₹ {order.totalAmount}</td>
 
-                                <td>
-                                    {order.items.reduce(
-                                        (acc, item) => acc + item.quantity,
-                                        0
-                                    )}
-                                </td>
+                                    <td>
+                                        {order.items.reduce(
+                                            (acc, item) => acc + item.quantity,
+                                            0
+                                        )}
+                                    </td>
 
-                                <td>
-                                <span className={`badge ${
-                                    order.orderStatus === "processing"
-                                        ? "bg-warning"
-                                        : order.orderStatus === "delivered"
-                                            ? "bg-success"
-                                            : order.orderStatus === "cancelled"
-                                                ? "bg-danger"
-                                                : "bg-info"
-                                }`}
-                                >
-                        {order.orderStatus}
-                                </span>
-                                </td>
-
-                                <td>
-                                    <div className="actions d-flex gap-1">
-                                        <Button
-                                            size="small"
-                                            color="success"
-                                            onClick={() => {
-                                                setSelectedOrderId(order._id);
-                                                setSelectedStatus(order.orderStatus);
-                                                setOpenEdit(true);
-                                            }}
+                                    <td>
+                                        <span className={`badge ${order.orderStatus === "processing"
+                                            ? "bg-warning"
+                                            : order.orderStatus === "delivered"
+                                                ? "bg-success"
+                                                : order.orderStatus === "cancelled"
+                                                    ? "bg-danger"
+                                                    : "bg-info"
+                                            }`}
                                         >
-                                            <FaEdit/>
-                                        </Button>
-                                    </div>
+                                            {order.orderStatus}
+                                        </span>
+                                    </td>
 
-                                </td>
-                            </tr>
-                        ))}
+                                    <td>
+                                        <div className="actions d-flex gap-1">
+                                            <Button
+                                                size="small"
+                                                color="success"
+                                                onClick={() => {
+                                                    setSelectedOrderId(order._id);
+                                                    setSelectedStatus(order.orderStatus);
+                                                    setOpenEdit(true);
+                                                }}
+                                            >
+                                                <FaEdit />
+                                            </Button>
+                                        </div>
+
+                                    </td>
+                                </tr>
+                            ))}
                         </tbody>
                     </table>
 
@@ -272,7 +271,7 @@ const OrderList = () => {
                 <DialogTitle>Update Order Status</DialogTitle>
 
                 <DialogContent>
-                    <FormControl fullWidth sx={{mt: 2}}>
+                    <FormControl fullWidth sx={{ mt: 2 }}>
                         <InputLabel>Status</InputLabel>
                         <Select
                             value={selectedStatus}

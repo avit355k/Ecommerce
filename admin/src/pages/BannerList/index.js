@@ -1,14 +1,14 @@
-import React, {useEffect, useState} from 'react';
-import {emphasize, styled} from "@mui/material/styles";
+import React, { useEffect, useState, useCallback } from 'react';
+import { emphasize, styled } from "@mui/material/styles";
 import Chip from "@mui/material/Chip";
 import Breadcrumbs from "@mui/material/Breadcrumbs";
-import {FaEdit, FaEye} from "react-icons/fa";
-import {Button, Dialog, FormControl, InputLabel, MenuItem, Pagination, Select} from "@mui/material";
-import {MdDelete} from "react-icons/md";
+import { FaEdit, FaEye } from "react-icons/fa";
+import { Button, Dialog, FormControl, InputLabel, MenuItem, Pagination, Select } from "@mui/material";
+import { MdDelete } from "react-icons/md";
 import API from "../../services/api";
 import BannerEdit from "../../components/BannerEdit";
 
-const StyledBreadcrumb = styled(Chip)(({theme}) => ({
+const StyledBreadcrumb = styled(Chip)(({ theme }) => ({
     backgroundColor: theme.palette.grey[100],
     height: theme.spacing(3),
     color: theme.palette.text.primary,
@@ -31,18 +31,15 @@ const BannerList = () => {
 
     const PER_PAGE = 10;
 
-    /*  Debounced Fetch */
-    useEffect(() => {
-        fetchBanners();
-    }, [page, positionBy]);
+
     /*  Banners Fetch */
-    const fetchBanners = async () => {
+    const fetchBanners = useCallback(async () => {
         try {
             const res = await API.get("/api/banner/", {
                 params: {
                     page,
                     limit: PER_PAGE,
-                    ...(positionBy && {position: positionBy})
+                    ...(positionBy && { position: positionBy })
                 }
             });
 
@@ -55,7 +52,13 @@ const BannerList = () => {
         } catch (err) {
             console.error(err);
         }
-    };
+    }, [page, positionBy]);
+
+    /*  Debounced Fetch */
+    useEffect(() => {
+        fetchBanners();
+    }, [fetchBanners]);
+
     // open edit
     const handleEditOpen = async (id) => {
         try {
@@ -97,9 +100,9 @@ const BannerList = () => {
                 <h5 className="mb-0">Banner List</h5>
 
                 <Breadcrumbs className="ms-auto breadcrumb_">
-                    <StyledBreadcrumb label="Dashboard"/>
-                    <StyledBreadcrumb label="Banner"/>
-                    <StyledBreadcrumb label="BannerList"/>
+                    <StyledBreadcrumb label="Dashboard" />
+                    <StyledBreadcrumb label="Banner" />
+                    <StyledBreadcrumb label="BannerList" />
                 </Breadcrumbs>
             </div>
 
@@ -134,73 +137,73 @@ const BannerList = () => {
                 <div className="table-responsive mt-4">
                     <table className="table table-bordered align-middle">
                         <thead className="thead-dark">
-                        <tr>
-                            <th>UID</th>
-                            <th style={{width: "300px"}}>BANNER</th>
-                            <th>BANNER ID</th>
-                            <th>CATEGORY</th>
-                            <th>POSITION</th>
-                            <th>REDIRECT</th>
-                            <th>ACTION</th>
-                        </tr>
+                            <tr>
+                                <th>UID</th>
+                                <th style={{ width: "300px" }}>BANNER</th>
+                                <th>BANNER ID</th>
+                                <th>CATEGORY</th>
+                                <th>POSITION</th>
+                                <th>REDIRECT</th>
+                                <th>ACTION</th>
+                            </tr>
                         </thead>
 
                         <tbody>
-                        {banners.length > 0 ? (
-                            banners.map((banner, index) => (
-                                <tr key={banner._id}>
-                                    <td>{(page - 1) * PER_PAGE + index + 1}</td>
+                            {banners.length > 0 ? (
+                                banners.map((banner, index) => (
+                                    <tr key={banner._id}>
+                                        <td>{(page - 1) * PER_PAGE + index + 1}</td>
 
-                                    <td>
-                                        <div className="d-flex productBox align-items-center">
-                                            <img
-                                                src={banner.image?.url}
-                                                alt={banner.title}
-                                                className="w-100"
-                                                style={{maxHeight: "80px", objectFit: "cover"}}
-                                            />
-                                        </div>
-                                    </td>
+                                        <td>
+                                            <div className="d-flex productBox align-items-center">
+                                                <img
+                                                    src={banner.image?.url}
+                                                    alt={banner.title}
+                                                    className="w-100"
+                                                    style={{ maxHeight: "80px", objectFit: "cover" }}
+                                                />
+                                            </div>
+                                        </td>
 
-                                    <td>{banner._id}</td>
-                                    <td>{banner.category?.name}</td>
-                                    <td>{banner.position}</td>
-                                    <td>
-                                        {banner.redirect?.type}/{banner.redirect?.value}
-                                    </td>
+                                        <td>{banner._id}</td>
+                                        <td>{banner.category?.name}</td>
+                                        <td>{banner.position}</td>
+                                        <td>
+                                            {banner.redirect?.type}/{banner.redirect?.value}
+                                        </td>
 
-                                    <td>
-                                        <div className="actions d-flex gap-1">
-                                            <Button size="small" color="secondary">
-                                                <FaEye/>
-                                            </Button>
+                                        <td>
+                                            <div className="actions d-flex gap-1">
+                                                <Button size="small" color="secondary">
+                                                    <FaEye />
+                                                </Button>
 
-                                            <Button
-                                                size="small"
-                                                color="success"
-                                                onClick={() => handleEditOpen(banner._id)}
-                                            >
-                                                <FaEdit/>
-                                            </Button>
+                                                <Button
+                                                    size="small"
+                                                    color="success"
+                                                    onClick={() => handleEditOpen(banner._id)}
+                                                >
+                                                    <FaEdit />
+                                                </Button>
 
-                                            <Button
-                                                size="small"
-                                                color="error"
-                                                onClick={() => handleDelete(banner._id)}
-                                            >
-                                                <MdDelete/>
-                                            </Button>
-                                        </div>
+                                                <Button
+                                                    size="small"
+                                                    color="error"
+                                                    onClick={() => handleDelete(banner._id)}
+                                                >
+                                                    <MdDelete />
+                                                </Button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                ))
+                            ) : (
+                                <tr>
+                                    <td colSpan="7" className="text-center">
+                                        No banners found
                                     </td>
                                 </tr>
-                            ))
-                        ) : (
-                            <tr>
-                                <td colSpan="7" className="text-center">
-                                    No banners found
-                                </td>
-                            </tr>
-                        )}
+                            )}
                         </tbody>
                     </table>
                 </div>

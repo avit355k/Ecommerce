@@ -1,8 +1,9 @@
-import React, {useContext, useEffect, useState} from "react";
-import {Mycontext} from "../../App";
-import {MdEmail, MdLock} from "react-icons/md";
+import React, { useContext, useEffect, useState } from "react";
+import { Mycontext } from "../../App";
+import { MdEmail, MdLock } from "react-icons/md";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
 import Button from "@mui/material/Button";
-import {Link, useNavigate} from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import API from "../../services/api";
 
 
@@ -79,7 +80,7 @@ const Login = () => {
 
                             {/* Email */}
                             <div className="form-group mb-3 inputBox">
-                                <span className="icon"><MdEmail/></span>
+                                <span className="icon"><MdEmail /></span>
                                 <input
                                     type="email"
                                     className="form-control"
@@ -94,7 +95,7 @@ const Login = () => {
                             {/* Password */}
                             <div className="form-group mb-3 inputBox">
                                 <span className="icon">
-                                      <MdLock/>
+                                    <MdLock />
                                 </span>
 
                                 <input
@@ -106,6 +107,16 @@ const Login = () => {
                                     onChange={onChangeInput}
                                     required
                                 />
+
+                                <button
+                                    type="button"
+                                    onClick={() => setShowPassword((prev) => !prev)}
+                                    aria-label={showPassword ? "Hide password" : "Show password"}
+                                    className="passwordToggle"
+                                    style={{ cursor: "pointer" }}
+                                >
+                                    {showPassword ? <FaEyeSlash /> : <FaEye />}
+                                </button>
                             </div>
 
 
@@ -139,7 +150,7 @@ const Login = () => {
                                 fullWidth
                                 className="googleBtn"
                             >
-                                <img src="/google-icon.png" width="22" alt="google"/>
+                                <img src="/google-icon.png" width="22" alt="google" />
                                 <span className="ms-2">Sign in with Google</span>
                             </Button>
 

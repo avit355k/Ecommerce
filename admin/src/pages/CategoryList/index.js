@@ -1,5 +1,5 @@
-import React, {useEffect, useState} from "react";
-import {emphasize, styled} from "@mui/material/styles";
+import React, { useEffect, useState, useCallback } from "react";
+import { emphasize, styled } from "@mui/material/styles";
 import Chip from "@mui/material/Chip";
 import Breadcrumbs from "@mui/material/Breadcrumbs";
 import API from "../../services/api";
@@ -16,11 +16,11 @@ import {
     TextField
 } from "@mui/material";
 
-import {FaEdit} from "react-icons/fa";
-import {MdDelete} from "react-icons/md";
-import {CiSearch} from "react-icons/ci";
+import { FaEdit } from "react-icons/fa";
+import { MdDelete } from "react-icons/md";
+import { CiSearch } from "react-icons/ci";
 
-const StyledBreadcrumb = styled(Chip)(({theme}) => ({
+const StyledBreadcrumb = styled(Chip)(({ theme }) => ({
     backgroundColor: theme.palette.grey[100],
     height: theme.spacing(3),
     color: theme.palette.text.primary,
@@ -56,16 +56,8 @@ const CategoryList = () => {
     const [image, setImage] = useState(null);
     const [preview, setPreview] = useState(null);
 
-    /*  Debounced Fetch */
-    useEffect(() => {
-        const delayDebounce = setTimeout(() => {
-            fetchCategories();
-        }, 500);
 
-        return () => clearTimeout(delayDebounce);
-    }, [page, search]);
-
-    const fetchCategories = async () => {
+    const fetchCategories = useCallback(async () => {
         try {
             setLoading(true);
 
@@ -86,7 +78,17 @@ const CategoryList = () => {
         } finally {
             setLoading(false);
         }
-    };
+    }, [page, search]);
+
+    /*  Debounced Fetch */
+    useEffect(() => {
+        const delayDebounce = setTimeout(() => {
+            fetchCategories();
+        }, 500);
+
+        return () => clearTimeout(delayDebounce);
+    }, [fetchCategories]);
+
 
     /*  Open Edit*/
     const handleEditOpen = async (id) => {
@@ -130,7 +132,7 @@ const CategoryList = () => {
             if (image) formData.append("image", image);
 
             await API.put(`/api/category/${editId}`, formData, {
-                headers: {"Content-Type": "multipart/form-data"}
+                headers: { "Content-Type": "multipart/form-data" }
             });
 
             setOpenEdit(false);
@@ -170,9 +172,9 @@ const CategoryList = () => {
                 <h5 className="mb-0">Category List</h5>
 
                 <Breadcrumbs className="ms-auto breadcrumb_">
-                    <StyledBreadcrumb label="Dashboard"/>
-                    <StyledBreadcrumb label="Category"/>
-                    <StyledBreadcrumb label="Category List"/>
+                    <StyledBreadcrumb label="Dashboard" />
+                    <StyledBreadcrumb label="Category" />
+                    <StyledBreadcrumb label="Category List" />
                 </Breadcrumbs>
             </div>
 
@@ -182,7 +184,7 @@ const CategoryList = () => {
                 <div className="row mt-3">
                     <div className="col-md-12">
                         <div className="searchBox position-relative d-flex align-items-center">
-                            <CiSearch style={{marginRight: '0.5rem'}}/>
+                            <CiSearch style={{ marginRight: '0.5rem' }} />
                             <input
                                 type="text"
                                 placeholder="Search for Categories"
@@ -203,75 +205,75 @@ const CategoryList = () => {
                     <div className="table-responsive mt-4">
                         <table className="table table-bordered align-middle">
                             <thead className="thead-dark">
-                            <tr>
-                                <th>UID</th>
-                                <th style={{width: "300px"}}>CATEGORY</th>
-                                <th>CATEGORY ID</th>
-                                <th>SLUG</th>
-                                <th>PARENT</th>
-                                <th>LEVEL</th>
-                                <th>STATUS</th>
-                                <th>FEATURED</th>
-                                <th>ACTION</th>
-                            </tr>
+                                <tr>
+                                    <th>UID</th>
+                                    <th style={{ width: "300px" }}>CATEGORY</th>
+                                    <th>CATEGORY ID</th>
+                                    <th>SLUG</th>
+                                    <th>PARENT</th>
+                                    <th>LEVEL</th>
+                                    <th>STATUS</th>
+                                    <th>FEATURED</th>
+                                    <th>ACTION</th>
+                                </tr>
                             </thead>
 
                             <tbody>
-                            {categories.length === 0 && (
-                                <tr>
-                                    <td colSpan="9" className="text-center text-muted">
-                                        No categories found
-                                    </td>
-                                </tr>
-                            )}
+                                {categories.length === 0 && (
+                                    <tr>
+                                        <td colSpan="9" className="text-center text-muted">
+                                            No categories found
+                                        </td>
+                                    </tr>
+                                )}
 
-                            {categories.map((cat, index) => (
-                                <tr key={cat._id}>
-                                    <td>{(page - 1) * PER_PAGE + index + 1}</td>
+                                {categories.map((cat, index) => (
+                                    <tr key={cat._id}>
+                                        <td>{(page - 1) * PER_PAGE + index + 1}</td>
 
-                                    <td>
-                                        <div className="d-flex productBox align-items-center">
-                                            <div className="imgWrapper">
-                                                <img
-                                                    src={cat.image?.url || "https://via.placeholder.com/80"}
-                                                    alt=""
-                                                    className="w-100"
-                                                />
+                                        <td>
+                                            <div className="d-flex productBox align-items-center">
+                                                <div className="imgWrapper">
+                                                    <img
+                                                        src={cat.image?.url || "https://via.placeholder.com/80"}
+                                                        alt=""
+                                                        className="w-100"
+                                                    />
+                                                </div>
+                                                <div className="info ms-2">
+                                                    <h6>{cat.name}</h6>
+                                                </div>
                                             </div>
-                                            <div className="info ms-2">
-                                                <h6>{cat.name}</h6>
+                                        </td>
+
+                                        <td>{cat._id}</td>
+                                        <td>{cat.slug}</td>
+                                        <td>{cat.parent || "null"}</td>
+                                        <td>{cat.level}</td>
+                                        <td>{cat.isActive ? "Active" : "Inactive"}</td>
+                                        <td>{cat.isFeatured ? "Yes" : "No"}</td>
+
+                                        <td>
+                                            <div className="actions d-flex gap-1">
+                                                <Button
+                                                    size="small"
+                                                    color="success"
+                                                    onClick={() => handleEditOpen(cat._id)}
+                                                >
+                                                    <FaEdit />
+                                                </Button>
+
+                                                <Button
+                                                    size="small"
+                                                    color="error"
+                                                    onClick={() => handleDelete(cat._id)}
+                                                >
+                                                    <MdDelete />
+                                                </Button>
                                             </div>
-                                        </div>
-                                    </td>
-
-                                    <td>{cat._id}</td>
-                                    <td>{cat.slug}</td>
-                                    <td>{cat.parent || "null"}</td>
-                                    <td>{cat.level}</td>
-                                    <td>{cat.isActive ? "Active" : "Inactive"}</td>
-                                    <td>{cat.isFeatured ? "Yes" : "No"}</td>
-
-                                    <td>
-                                        <div className="actions d-flex gap-1">
-                                            <Button
-                                                size="small"
-                                                color="success"
-                                                onClick={() => handleEditOpen(cat._id)}
-                                            >
-                                                <FaEdit/>
-                                            </Button>
-
-                                            <Button
-                                                size="small"
-                                                color="error"
-                                                onClick={() => handleDelete(cat._id)}
-                                            >
-                                                <MdDelete/>
-                                            </Button>
-                                        </div>
-                                    </td>
-                                </tr>
-                            ))}
+                                        </td>
+                                    </tr>
+                                ))}
                             </tbody>
                         </table>
 
@@ -354,7 +356,7 @@ const CategoryList = () => {
                             <img
                                 src={preview}
                                 alt="preview"
-                                style={{width: 100, marginBottom: 10}}
+                                style={{ width: 100, marginBottom: 10 }}
                             />
                         )}
                         <input

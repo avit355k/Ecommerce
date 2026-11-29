@@ -1,6 +1,6 @@
 
-import {useEffect, useRef, useState} from "react";
-import {useNavigate} from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import Button from '@mui/material/Button';
 
@@ -36,7 +36,7 @@ const SearchBox = () => {
     const fetchSuggestions = async () => {
         try {
             setLoading(true);
-            const {data} = await API.get(
+            const { data } = await API.get(
                 `/api/search/suggestions?keyword=${encodeURIComponent(keyword.trim())}`
             );
 
@@ -104,19 +104,19 @@ const SearchBox = () => {
                 />
 
                 <Button onClick={handleAISearch}>
-                    <RiSearchAiLine className="ai-search-icon"/>
+                    <RiSearchAiLine className="ai-search-icon" />
                 </Button>
 
                 {/* Gradient definition for the icon */}
-<svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
-    <defs>
-        <linearGradient id="aiSearchGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#7c3aed" />
-            <stop offset="50%" stopColor="#ec4899" />
-            <stop offset="100%" stopColor="#06b6d4" />
-        </linearGradient>
-    </defs>
-</svg>
+                <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
+                    <defs>
+                        <linearGradient id="aiSearchGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stopColor="#7c3aed" />
+                            <stop offset="50%" stopColor="#ec4899" />
+                            <stop offset="100%" stopColor="#06b6d4" />
+                        </linearGradient>
+                    </defs>
+                </svg>
 
                 {/* Suggestions dropdown */}
                 {showDropdown && suggestions.length > 0 && (
