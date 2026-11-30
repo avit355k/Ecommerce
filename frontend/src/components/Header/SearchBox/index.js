@@ -17,40 +17,6 @@ const SearchBox = () => {
     const navigate = useNavigate();
     const wrapperRef = useRef();
 
-    // Debounce Search
-    // useEffect(() => {
-    //     const delayDebounce = setTimeout(() => {
-    //         if (keyword.trim().length >= 2) {
-    //             fetchSuggestions();
-    //         } else {
-    //             setSuggestions([]);
-    //             setShowDropdown(false);
-    //         }
-    //     }, 400);
-
-    //     return () => clearTimeout(delayDebounce);
-    // }, [keyword]);
-
-    // Get suggestions
-    // const fetchSuggestions = async () => {
-    //     try {
-    //         setLoading(true);
-    //         const { data } = await API.get(
-    //             `/api/search/suggestions?keyword=${encodeURIComponent(keyword.trim())}`
-    //         );
-
-    //         if (data.success) {
-    //             setSuggestions(data.suggestions);
-    //             setShowDropdown(true);
-    //         }
-    //         console.log(data);
-    //     } catch (error) {
-    //         console.error("Suggestion error", error);
-    //     } finally {
-    //         setLoading(false);
-    //     }
-    // };
-    //Get suggestions +  Debounce Search
     useEffect(() => {
         const trimmed = keyword.trim();
 
@@ -159,7 +125,7 @@ const SearchBox = () => {
                         {loading && suggestions.length === 0 && (
                             <div className="search-item">Searching...</div>
                         )}
-                        
+
                         {suggestions.map((item) => (
                             <div
                                 key={item._id}
