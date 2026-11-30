@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -19,38 +18,73 @@ const SearchBox = () => {
     const wrapperRef = useRef();
 
     // Debounce Search
+    // useEffect(() => {
+    //     const delayDebounce = setTimeout(() => {
+    //         if (keyword.trim().length >= 2) {
+    //             fetchSuggestions();
+    //         } else {
+    //             setSuggestions([]);
+    //             setShowDropdown(false);
+    //         }
+    //     }, 400);
+
+    //     return () => clearTimeout(delayDebounce);
+    // }, [keyword]);
+
+    // Get suggestions
+    // const fetchSuggestions = async () => {
+    //     try {
+    //         setLoading(true);
+    //         const { data } = await API.get(
+    //             `/api/search/suggestions?keyword=${encodeURIComponent(keyword.trim())}`
+    //         );
+
+    //         if (data.success) {
+    //             setSuggestions(data.suggestions);
+    //             setShowDropdown(true);
+    //         }
+    //         console.log(data);
+    //     } catch (error) {
+    //         console.error("Suggestion error", error);
+    //     } finally {
+    //         setLoading(false);
+    //     }
+    // };
+    //Get suggestions +  Debounce Search
     useEffect(() => {
-        const delayDebounce = setTimeout(() => {
-            if (keyword.trim().length >= 2) {
-                fetchSuggestions();
-            } else {
-                setSuggestions([]);
-                setShowDropdown(false);
+        const trimmed = keyword.trim();
+
+        if (trimmed.length < 2) {
+            setSuggestions([]);
+            setShowDropdown(false);
+            return;
+        }
+
+        let cancelled = false;
+
+        const timer = setTimeout(async () => {
+            try {
+                setLoading(true);
+                const { data } = await API.get(
+                    `/api/search/suggestions?keyword=${encodeURIComponent(trimmed)}`
+                );
+
+                if (!cancelled && data.success) {
+                    setSuggestions(data.suggestions);
+                    setShowDropdown(true);
+                }
+            } catch (error) {
+                if (!cancelled) console.error("Suggestion error", error);
+            } finally {
+                if (!cancelled) setLoading(false);
             }
         }, 400);
 
-        return () => clearTimeout(delayDebounce);
+        return () => {
+            cancelled = true;
+            clearTimeout(timer);
+        };
     }, [keyword]);
-
-    // Get suggestions
-    const fetchSuggestions = async () => {
-        try {
-            setLoading(true);
-            const { data } = await API.get(
-                `/api/search/suggestions?keyword=${encodeURIComponent(keyword.trim())}`
-            );
-
-            if (data.success) {
-                setSuggestions(data.suggestions);
-                setShowDropdown(true);
-            }
-            console.log(data);
-        } catch (error) {
-            console.error("Suggestion error", error);
-        } finally {
-            setLoading(false);
-        }
-    };
 
     // Click Outside to Close
     useEffect(() => {
@@ -119,8 +153,13 @@ const SearchBox = () => {
                 </svg>
 
                 {/* Suggestions dropdown */}
-                {showDropdown && suggestions.length > 0 && (
+                {showDropdown && (loading || suggestions.length > 0) && (
                     <div className="search-dropdown shadow">
+
+                        {loading && suggestions.length === 0 && (
+                            <div className="search-item">Searching...</div>
+                        )}
+                        
                         {suggestions.map((item) => (
                             <div
                                 key={item._id}
