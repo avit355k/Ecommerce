@@ -1,11 +1,14 @@
 import './App.css';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { Toaster } from "react-hot-toast";
+
+import axios from 'axios';
+import { createContext, useEffect, useState } from 'react';
+import API from "./Services/api";
+import { showWarning } from './utils/toast';
+
 import Home from './pages/Home';
 import Header from './components/Header/index';
-import { createContext, useEffect, useState } from 'react';
-import axios from 'axios';
-import API from "./Services/api";
-
 import Footer from './components/Footer';
 import Listings from './pages/Listings';
 import ProductDetails from './pages/ProductDetails';
@@ -21,6 +24,7 @@ import MyWishlist from "./pages/MyWishlist";
 import SearchResult from "./pages/SearchResult";
 import ManageAddress from "./pages/ManageAddress";
 import AiSearchResult from './pages/SearchResult/AiSearchResult/AiSearchResult';
+
 
 
 const mycontext = createContext();
@@ -100,7 +104,7 @@ function App() {
 
         const token = sessionStorage.getItem("token");
         if (!token) {
-            alert("Please login first");
+            showWarning("Please login first");
             return;
         }
 
@@ -126,6 +130,12 @@ function App() {
 
     return (
         <BrowserRouter>
+
+            <Toaster
+                position="top-right"
+                reverseOrder={false}
+            />
+
             <mycontext.Provider
                 value={{
                     cityList, isHeaderFooterVisible, setIsHeaderFooterVisible, isLogin, setIsLogin, cartData,

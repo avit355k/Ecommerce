@@ -3,6 +3,7 @@ import { Button, MenuItem, Select } from "@mui/material";
 import { MdCancel } from "react-icons/md";
 
 import API from "../../services/api";
+import { showError, showSuccess, showWarning } from "../../utils/toast";
 
 const VarientEdit = ({ varientData, onSuccess, onClose }) => {
     const [attributes, setAttributes] = useState([{ name: "", value: "" }]);
@@ -47,7 +48,7 @@ const VarientEdit = ({ varientData, onSuccess, onClose }) => {
     // update variant
     const handleSubmit = async () => {
         if (!price || countInStock === "") {
-            alert("Price and stock are required");
+            showWarning("Price and stock are required");
             return;
         }
 
@@ -71,13 +72,13 @@ const VarientEdit = ({ varientData, onSuccess, onClose }) => {
                 }
             );
 
-            alert("Variant updated successfully");
+            showSuccess("Variant updated successfully");
             onSuccess();   // refresh list
             onClose();     // close modal
 
         } catch (error) {
             console.error(error);
-            alert("Failed to update variant");
+            showError("Failed to update variant");
         }
     };
 

@@ -1,46 +1,112 @@
+
 import React from "react";
 import { Link } from "react-router-dom";
-import { IoMdClose } from "react-icons/io";
+
+import {
+    FiX,
+    FiChevronRight,
+    FiArrowRight,
+    FiSmartphone,
+    FiHeadphones,
+    FiMonitor,
+    FiGrid
+} from "react-icons/fi";
+
+import { LuShirt, LuShoppingBasket } from "react-icons/lu";
+import { PiArmchairBold, PiHandSoapBold } from "react-icons/pi";
+
+const categoryIcons = {
+    "fashion": LuShirt,
+    "mobiles & tablets": FiSmartphone,
+    "electronics": FiHeadphones,
+    "kitchen & furniture": PiArmchairBold,
+    "tvs & appliances": FiMonitor,
+    "beauty & health": PiHandSoapBold,
+    "grocery": LuShoppingBasket
+};
 
 const MobileMenu = ({ open, setOpen, categories }) => {
 
     return (
+        <>
+            {/* Background Overlay */}
+            <div
+                className={`mobileMenuOverlay ${open ? "active" : ""}`}
+                onClick={() => setOpen(false)}
+            />
 
-        <div className={`mobileMenu ${open ? "active" : ""}`}>
+            {/* Sidebar */}
+            <div className={`mobileMenu ${open ? "active" : ""}`}>
 
-            <div className="mobileMenuHeader">
+                {/* Header */}
+                <div className="mobileMenuHeader">
 
-                <h4>Categories</h4>
+                    <div>
+                        <h4>Categories</h4>
+                        <div className="category-title-line">
+                            <span></span>
+                        </div>
+                    </div>
 
-                <button onClick={() => setOpen(false)}>
-                    <IoMdClose />
-                </button>
+                    <button
+                        className="mobileMenuClose"
+                        onClick={() => setOpen(false)}
+                    >
+                        <FiX />
+                    </button>
+
+                </div>
+
+                {/* Category List */}
+                <ul className="mobileCategoryList">
+
+                    {categories.map((cat, index) => {
+
+                        const Icon =
+                            categoryIcons[cat.category.toLowerCase()] || FiGrid;
+
+                        return (
+                            <li key={cat.slug} >
+
+                                <Link
+                                    to={cat.path}
+                                    onClick={() => setOpen(false)}
+                                >
+
+                                    <Icon className="categoryIcon" />
+
+                                    <span className="categoryName">
+                                        {cat.category}
+                                    </span>
+
+                                    <FiChevronRight className="categoryArrow" />
+
+                                </Link>
+
+                            </li>
+
+                        );
+
+                    })}
+
+                </ul>
+
+                {/* Bottom Footer */}
+                <div className="mobileMenuFooter">
+
+                    <span>Shop 50,000+ Products</span>
+
+                    <Link to="/" onClick={() => setOpen(false)}>
+                        <span className="viewOffers">
+                            View All Offers
+                            <FiArrowRight />
+                        </span>
+                    </Link>
+
+                </div>
 
             </div>
-
-
-
-            <ul>
-
-                {categories.map((cat) => (
-
-                    <li key={cat.slug}>
-
-                        <Link
-                            to={cat.path}
-                            onClick={() => setOpen(false)}
-                        >
-                            {cat.category}
-                        </Link>
-
-                    </li>
-
-                ))}
-
-            </ul>
-
-        </div>
-
+        </>
     );
 
 };

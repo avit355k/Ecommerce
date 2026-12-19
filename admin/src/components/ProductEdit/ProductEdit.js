@@ -8,6 +8,7 @@ import TextField from "@mui/material/TextField";
 import {LazyLoadImage} from "react-lazy-load-image-component";
 import "react-lazy-load-image-component/src/effects/blur.css";
 import API from "../../services/api";
+import { showError, showSuccess } from "../../utils/toast";
 
 const ProductEdit = ({product, onClose, onSuccess}) => {
     const [categories, setCategories] = useState([]);
@@ -136,12 +137,12 @@ const ProductEdit = ({product, onClose, onSuccess}) => {
                 headers: {"Content-Type": "multipart/form-data"},
             });
 
-            alert("Product updated successfully");
+            showSuccess("Product updated successfully");
             onSuccess && onSuccess();
             onClose && onClose();
         } catch (error) {
             console.error("Update failed:", error);
-            alert("Failed to update product");
+            showError("Failed to update product");
         }
     };
 

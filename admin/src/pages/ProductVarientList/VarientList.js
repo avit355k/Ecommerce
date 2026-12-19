@@ -8,6 +8,7 @@ import { FaEdit } from "react-icons/fa";
 import { MdDelete } from "react-icons/md";
 import API from "../../services/api";
 import VarientEdit from "../../components/VarientEdit/VarientEdit";
+import { showError, showSuccess, showWarning } from "../../utils/toast";
 
 const StyledBreadcrumb = styled(Chip)(({ theme }) => ({
     backgroundColor: theme.palette.grey[100],
@@ -79,7 +80,7 @@ const VarientList = () => {
             setOpenEditModal(true);
         } catch (error) {
             console.error("Error in opening edit varient", error);
-            alert("Failed to load product");
+            showWarning("Failed to load product");
         }
     };
 
@@ -92,12 +93,12 @@ const VarientList = () => {
         try {
             await API.delete(`/api/varient/${varientId}`);
 
-            alert("Varient deleted successfully");
+            showSuccess("Varient deleted successfully");
 
             await fetchProductsData();
         } catch (error) {
             console.error("Error in deleting varient", error);
-            alert("Failed to delete varient");
+            showError("Failed to delete varient");
         }
     };
 

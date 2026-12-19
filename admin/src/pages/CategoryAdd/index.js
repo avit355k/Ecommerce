@@ -13,6 +13,7 @@ import {PiImageBrokenThin} from "react-icons/pi";
 
 import {LazyLoadImage} from "react-lazy-load-image-component";
 import "react-lazy-load-image-component/src/effects/blur.css";
+import { showError, showSuccess, showWarning } from "../../utils/toast";
 
 const StyledBreadcrumb = styled(Chip)(({theme}) => ({
     backgroundColor: theme.palette.grey[100],
@@ -44,7 +45,7 @@ const CategoryAdd = () => {
     /* Submit */
     const handleSubmit = async () => {
         if (!name.trim()) {
-            alert("Category name is required");
+            showWarning("Category name is required");
             return;
         }
 
@@ -64,9 +65,9 @@ const CategoryAdd = () => {
                 {headers: {"Content-Type": "multipart/form-data"}}
             );
 
-            alert("Category added successfully");
+            showSuccess("Category added successfully");
         } catch (error) {
-            alert(error.response?.data?.message || "Error creating category");
+            showError(error.response?.data?.message || "Error creating category");
         }
     };
 

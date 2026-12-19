@@ -7,6 +7,7 @@ import { IoShieldCheckmarkOutline } from "react-icons/io5";
 import { mycontext } from '../../App';
 import QuantityBox from "../../components/QuantityBox";
 import API from '../../Services/api';
+import { showError, showInfo } from '../../utils/toast';
 
 const Cart = () => {
     const { setIsHeaderFooterVisible } = useContext(mycontext);
@@ -82,11 +83,12 @@ const Cart = () => {
             );
 
             if (data.success) {
+                showInfo("Item removed from cart");
                 fetchCart();
             }
         } catch (error) {
             console.error("Delete cart item error", error);
-            console.log(error.response?.data);
+            showError('Failed to remove item from cart');
         }
     };
 

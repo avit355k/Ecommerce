@@ -7,6 +7,7 @@ import { Button, Dialog, FormControl, InputLabel, MenuItem, Pagination, Select }
 import { MdDelete } from "react-icons/md";
 import API from "../../services/api";
 import BannerEdit from "../../components/BannerEdit";
+import { showError, showSuccess } from '../../utils/toast';
 
 const StyledBreadcrumb = styled(Chip)(({ theme }) => ({
     backgroundColor: theme.palette.grey[100],
@@ -70,7 +71,7 @@ const BannerList = () => {
             }
         } catch (err) {
             console.error(err);
-            alert("Failed to load banner");
+            showError("Failed to load banner");
         }
     };
     /*  Delete*/
@@ -86,10 +87,10 @@ const BannerList = () => {
                 fetchBanners();
             }
 
-            alert("Banners deleted successfully");
+            showSuccess("Banners deleted successfully");
         } catch (err) {
             console.error(err);
-            alert("Delete failed");
+            showError("Delete failed");
         }
     };
 

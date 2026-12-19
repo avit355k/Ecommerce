@@ -19,6 +19,7 @@ import {
 import { FaEdit } from "react-icons/fa";
 import { MdDelete } from "react-icons/md";
 import { CiSearch } from "react-icons/ci";
+import { showError, showSuccess, showWarning } from "../../utils/toast";
 
 const StyledBreadcrumb = styled(Chip)(({ theme }) => ({
     backgroundColor: theme.palette.grey[100],
@@ -110,14 +111,14 @@ const CategoryList = () => {
             setOpenEdit(true);
         } catch (err) {
             console.error(err);
-            alert("Failed to load category");
+            showWarning("Failed to load category");
         }
     };
 
     /*  Update */
     const handleUpdate = async () => {
         if (!name.trim()) {
-            alert("Category name is required");
+            showWarning("Category name is required");
             return;
         }
 
@@ -138,10 +139,10 @@ const CategoryList = () => {
             setOpenEdit(false);
             fetchCategories();
 
-            alert("Category Edited successfully");
+            showSuccess("Category Edited successfully");
         } catch (err) {
             console.error(err);
-            alert("Update failed");
+           showError("Update failed");
         }
     };
 
@@ -158,10 +159,10 @@ const CategoryList = () => {
                 fetchCategories();
             }
 
-            alert("Category deleted successfully");
+            showSuccess("Category deleted successfully");
         } catch (err) {
             console.error(err);
-            alert("Delete failed");
+            showError("Delete failed");
         }
     };
 

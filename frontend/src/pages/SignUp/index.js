@@ -15,6 +15,7 @@ import API from '../../Services/api';
 
 import {getAuth, GoogleAuthProvider, signInWithPopup} from "firebase/auth";
 import {firebaseApp} from "../../firebase";
+import { showError, showSuccess } from '../../utils/toast';
 
 const auth = getAuth(firebaseApp);
 const googleProvider = new GoogleAuthProvider();
@@ -52,14 +53,12 @@ const SignUp = () => {
         try {
             const {data} = await API.post('/api/user/signup', formData);
 
-            console.log("Signup response:", data);
-
             if (data.success) {
-                alert(data.message);
+                showSuccess(data.message || 'Sign up successful');
                 navigate('/signIn');
             }
         } catch (error) {
-            alert(error?.response?.data?.message || 'Something went wrong');
+            showError(error?.response?.data?.message || 'Something went wrong');
         } finally {
             setLoading(false);
         }
@@ -86,13 +85,13 @@ const SignUp = () => {
                 sessionStorage.setItem("user", JSON.stringify(data.user));
 
                 setIsLogin(true);
-                alert("Google Login successful");
+                showSuccess("Google Login successful");
                 navigate("/");
             }
 
         } catch (error) {
             console.error(error);
-            alert("Google login failed");
+            showError("Google login failed");
         }
     };
 

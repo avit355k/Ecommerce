@@ -6,6 +6,7 @@ import {FaChevronDown, FaPlus} from "react-icons/fa";
 import {mycontext} from '../../App';
 import API from "../../Services/api";
 import AddressModal from "../../components/AddressModal";
+import { showError, showInfo, showWarning } from '../../utils/toast';
 
 const Checkout = () => {
     const {setIsHeaderFooterVisible} = useContext(mycontext);
@@ -46,7 +47,6 @@ const Checkout = () => {
             }
 
         } catch (error) {
-            console.log(error);
             console.error(error);
         }
     };
@@ -73,7 +73,7 @@ const Checkout = () => {
             await API.put(`/api/address/set-default/${id}`);
             fetchAddresses();
         } catch (error) {
-            console.log(error);
+            console.error(error);
         }
     };
 
@@ -95,18 +95,18 @@ const Checkout = () => {
     // Handle Payment
     const handlePayment = async () => {
         if (!selectedAddress) {
-            alert("Please select an address");
+            showInfo("Please select an address");
             return;
         }
         if (!process.env.REACT_APP_RAZORPAY_KEY) {
-            alert("Razorpay Key missing in .env file");
+            showWarning("Razorpay Key missing in .env file");
             return;
         }
         setLoading(true);
 
         const loaded = await loadRazorpay();
         if (!loaded) {
-            alert("Razorpay SDK failed to load");
+            showWarning("Razorpay SDK failed to load");
             setLoading(false);
             return;
         }
@@ -115,7 +115,7 @@ const Checkout = () => {
             //Load Razorpay SDK
             const loaded = await loadRazorpay();
             if (!loaded) {
-                alert("Failed to load Razorpay SDK");
+                showWarning("Failed to load Razorpay SDK");
                 setLoading(false);
                 return;
             }
@@ -126,7 +126,7 @@ const Checkout = () => {
             );
 
             if (!data.success) {
-                alert("Failed to create order");
+                showError("Failed to create order");
                 setLoading(false);
                 return;
             }
@@ -171,7 +171,7 @@ const Checkout = () => {
 
             paymentObject.on("payment.failed", function (response) {
                 console.log(response.error);
-                alert("Payment failed. Please try again.");
+                showError("Payment failed. Please try again.");
             });
 
             paymentObject.open();

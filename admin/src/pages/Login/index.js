@@ -5,6 +5,7 @@ import { FaEye, FaEyeSlash } from "react-icons/fa";
 import Button from "@mui/material/Button";
 import { Link, useNavigate } from "react-router-dom";
 import API from "../../services/api";
+import { showError, showSuccess, showWarning } from "../../utils/toast";
 
 
 const Login = () => {
@@ -34,8 +35,6 @@ const Login = () => {
         try {
             const res = await API.post("/api/user/signin", formData);
 
-            console.log("Full response:", res.data);
-
             if (res.data.user?.isAdmin === true) {
 
                 sessionStorage.setItem('token', res.data.token);
@@ -44,15 +43,15 @@ const Login = () => {
 
                 context.setisLogin(true);
 
-                alert('Login successful');
+                showSuccess('Login successful');
                 navigate("/");
             } else {
-                alert("Access denied! Admin only.");
+                showWarning("Access denied! Admin only.");
             }
 
         } catch (error) {
             console.log(error.response?.data);
-            alert(error.response?.data?.message || "Login failed");
+            showError(error.response?.data?.message || "Login failed");
         }
     };
 

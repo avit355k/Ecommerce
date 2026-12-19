@@ -15,6 +15,7 @@ import {PiImageBrokenThin} from "react-icons/pi";
 
 import {LazyLoadImage} from "react-lazy-load-image-component";
 import "react-lazy-load-image-component/src/effects/blur.css";
+import { showError, showSuccess, showWarning } from '../../utils/toast';
 
 
 const StyledBreadcrumb = styled(Chip)(({theme}) => ({
@@ -88,7 +89,7 @@ const BannerAdd = () => {
     const handleSubmit = async () => {
         try {
             if (!title || !categoryVal || !position || !image) {
-                return alert("Please fill all required fields");
+                return showWarning("Please fill all required fields");
             }
             const formData = new FormData();
             formData.append("title", title)
@@ -102,10 +103,10 @@ const BannerAdd = () => {
                 formData,
                 {headers: {"Content-Type": "multipart/form-data"}}
             );
-            alert("Successfully Banner Added");
+            showSuccess("Successfully Banner Added");
         } catch (error) {
             console.log(error);
-            alert(error.message || "Error creating banner");
+            showError(error.message || "Error creating banner");
         }
     };
 

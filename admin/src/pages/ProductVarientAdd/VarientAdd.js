@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Button } from "@mui/material";
 import API from "../../services/api";
+import { showError, showSuccess, showWarning } from "../../utils/toast";
 
 const VarientAdd = () => {
     const navigate = useNavigate();
@@ -23,7 +24,7 @@ const VarientAdd = () => {
                 setProduct(res.data.data);
             } catch (error) {
                 console.error(error);
-                alert("Failed to load product");
+                showWarning("Failed to load product");
             }
         };
         fetchProduct();
@@ -49,7 +50,7 @@ const VarientAdd = () => {
     // save variant
     const handleSaveVariant = async () => {
         if (!price || countInStock === "") {
-            alert("Price and Stock are required");
+            showWarning("Price and Stock are required");
             return;
         }
 
@@ -72,12 +73,12 @@ const VarientAdd = () => {
                 }
             );
 
-            alert("Variant added successfully");
+            showSuccess("Variant added successfully");
             navigate("/product/varient/list");
 
         } catch (error) {
             console.error(error);
-            alert(error.response?.data?.message || "Failed to add variant");
+            showError(error.response?.data?.message || "Failed to add variant");
         }
     };
 

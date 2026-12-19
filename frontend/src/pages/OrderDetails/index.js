@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import { FaStar } from "react-icons/fa";
 import { FiDownload, FiHome, FiUser } from "react-icons/fi";
 import API from "../../Services/api";
+import { showError, showSuccess, showWarning } from "../../utils/toast";
 
 const OrderDetails = () => {
 
@@ -81,12 +82,12 @@ const OrderDetails = () => {
 
     const handleSubmitReview = async () => {
         if (rating === 0) {
-            alert("Please select rating");
+            showWarning("Please select rating");
             return;
         }
 
         if (!reviewDescription.trim()) {
-            alert("Please write review");
+            showWarning("Please write review");
             return;
         }
 
@@ -117,12 +118,12 @@ const OrderDetails = () => {
                 });
             }
 
-            alert(alreadyReviewed ? "Review updated successfully" : "Review submitted successfully");
+            showSuccess(alreadyReviewed ? "Review updated successfully" : "Review submitted successfully");
             setAlreadyReviewed(true);
 
         } catch (error) {
             console.error(error);
-            alert(error.response?.data?.message || "Something went wrong");
+            showError(error.response?.data?.message || "Something went wrong");
         } finally {
             setLoading(false);
         }

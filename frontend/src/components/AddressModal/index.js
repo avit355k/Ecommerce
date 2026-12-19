@@ -1,8 +1,9 @@
-import {useEffect, useState} from "react";
-import {Dialog, DialogContent} from "@mui/material";
+import { useEffect, useState } from "react";
+import { Dialog, DialogContent } from "@mui/material";
 import API from "../../Services/api";
+import { showError } from "../../utils/toast";
 
-const AddressModal = ({open, handleClose, fetchAddresses, editData = null}) => {
+const AddressModal = ({ open, handleClose, fetchAddresses, editData = null }) => {
 
     const [formData, setFormData] = useState({
         fullName: "",
@@ -24,8 +25,8 @@ const AddressModal = ({open, handleClose, fetchAddresses, editData = null}) => {
                     "https://countriesnow.space/api/v0.1/countries/states",
                     {
                         method: "POST",
-                        headers: {"Content-Type": "application/json"},
-                        body: JSON.stringify({country: "India"}),
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ country: "India" }),
                     }
                 );
                 const data = await response.json();
@@ -72,7 +73,7 @@ const AddressModal = ({open, handleClose, fetchAddresses, editData = null}) => {
         e.preventDefault();
 
         try {
-            const payload = {...formData};
+            const payload = { ...formData };
 
             if (editData) {
                 await API.put(`/api/address/${editData._id}`, payload);
@@ -86,7 +87,7 @@ const AddressModal = ({open, handleClose, fetchAddresses, editData = null}) => {
 
         } catch (error) {
             console.log("Submit Error:", error.response?.data);
-            alert("Something went wrong");
+            showError(error.response?.data || "Something went wrong");
         }
     };
 
@@ -177,10 +178,10 @@ const AddressModal = ({open, handleClose, fetchAddresses, editData = null}) => {
                             <div className="custom-form-group">
                                 <label>State</label>
                                 <select className="custom-select-input"
-                                        name="state"
-                                        value={formData.state}
-                                        onChange={handleChange}
-                                        required
+                                    name="state"
+                                    value={formData.state}
+                                    onChange={handleChange}
+                                    required
                                 >
                                     <option value="">Select State</option>
 

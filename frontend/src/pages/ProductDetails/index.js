@@ -15,6 +15,7 @@ import RecentlyViewed from "./RecentlyViewedProducts";
 
 import API from '../../Services/api';
 import {mycontext} from "../../App";
+import { showError, showSuccess, showWarning } from "../../utils/toast";
 
 
 const ProductDetails = () => {
@@ -139,7 +140,7 @@ const ProductDetails = () => {
             }
 
             if (!selectedVariant) {
-                alert("Please select a variant");
+                showWarning("Please select a variant");
                 return;
             }
 
@@ -168,11 +169,11 @@ const ProductDetails = () => {
                     totalItems: cartData.totalItems + quantity,
                     totalPrice: cartData.totalPrice + price * quantity
                 });
-                alert("Added to cart 🛒");
+                showSuccess("Product added to cart 🛒!");
             }
         } catch (error) {
             console.error(error);
-            alert(error.response?.data?.message || "Failed to add to cart");
+            showError(error.response?.data?.message || "Failed to add to cart 🛒");
         }
     };
 

@@ -1,23 +1,27 @@
-import {useContext, useEffect, useState} from "react";
+import { useContext, useEffect, useState } from "react";
 import 'bootstrap/dist/css/bootstrap.min.css';
+
 import Logo from '../../assets/images/logo.png'
-import {Link} from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import Button from '@mui/material/Button';
+
 import SearchBox from './SearchBox';
 import Navigation from './Navigations';
 import AccountDropdown from './../AccountDropdown/index';
 
-import {FaUser,FaBars} from "react-icons/fa";
-import {FaChevronDown} from "react-icons/fa6"
-import {MdOutlineShoppingCart} from "react-icons/md";
+import { FaUser } from "react-icons/fa";
+import { BsFillGridFill } from "react-icons/bs";
+import { FaChevronDown, FaTruckFast, FaBolt } from "react-icons/fa6"
+import { MdOutlineShoppingCart } from "react-icons/md";
 
-import Button from '@mui/material/Button';
 
-import {mycontext} from '../../App';
+
+import { mycontext } from '../../App';
 import API from '../../Services/api';
 import CityDropDown from "../CityDropDown";
 
 const Header = () => {
-    const {cityList, isLogin, cartData, setCartData} = useContext(mycontext);
+    const { cityList, isLogin, cartData, setCartData } = useContext(mycontext);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     const storedUser = sessionStorage.getItem("user");
@@ -26,7 +30,7 @@ const Header = () => {
     // Fetch cart
     useEffect(() => {
         if (!isLogin) {
-            setCartData({totalItems: 0, totalPrice: 0});
+            setCartData({ totalItems: 0, totalPrice: 0 });
             return;
         }
 
@@ -35,7 +39,7 @@ const Header = () => {
                 const token = sessionStorage.getItem("token");
                 if (!token) return;
 
-                const {data} = await API.get("/api/cart/", {
+                const { data } = await API.get("/api/cart/", {
                     headers: {
                         Authorization: `Bearer ${token}`
                     }
@@ -58,10 +62,25 @@ const Header = () => {
     return (
         <>
             <div className='headeWrapper'>
-                <div className='top-strip bg-red'>
-                    <div class="container">
-                        <p className='mb-0 mt-0 text-center'>On the <b>Online Payment</b> you will get free shipping
-                            charges on delivery</p>
+                {/* Promotional Strip */}
+                <div className="top-strip">
+                    <div className="container">
+                        <div className="promo-content">
+
+                            <FaTruckFast className="promo-icon truck-icon" />
+
+                            <span className="promo-badge">
+                                LIMITED OFFER
+                            </span>
+
+                            <p className="mb-0">
+                                On the <strong>Online Payment</strong> you will get
+                                <strong> free shipping</strong> charges on delivery
+                            </p>
+
+                            <FaBolt className="promo-icon bolt-icon" />
+
+                        </div>
                     </div>
                 </div>
 
@@ -73,21 +92,23 @@ const Header = () => {
                                 className="mobileMenuToggle"
                                 onClick={() => setMobileMenuOpen(true)}
                             >
-                                <FaBars/>
+                               <BsFillGridFill/>
                             </button>
                         </div>
                         <div className='logoWrapper d-flex align-items-center col-sm-2'>
 
                             <Link to={'/'}>
-                                <img src={Logo} alt='Ecommerce store logo'/>
+                                <img src={Logo} alt='Ecommerce store logo' />
                             </Link>
                         </div>
 
                         <div className='col-sm-10 d-flex align-items-center part2'>
-                            {Array.isArray(cityList) && cityList.length > 0 && (
-                                <CityDropDown/>
-                            )}
-                            <SearchBox/>
+                            <div className="mobileSearchRow">
+                                {Array.isArray(cityList) && cityList.length > 0 && (
+                                    <CityDropDown />
+                                )}
+                                <SearchBox />
+                            </div>
 
                             <div className='part3 d-flex align-items-center '>
                                 {
@@ -101,15 +122,15 @@ const Header = () => {
                                         <div className='account-wrapper position-relative'>
                                             <Button className="account-btn d-flex align-items-center">
                                                 <span className="user-icon">
-                                                    <FaUser/>
+                                                    <FaUser />
                                                 </span>
 
                                                 <span className="user-name"> {user?.name?.split(" ")[0]}</span>
 
-                                                <FaChevronDown className="dropdown-icon"/>
+                                                <FaChevronDown className="dropdown-icon" />
                                             </Button>
 
-                                            <AccountDropdown/>
+                                            <AccountDropdown />
                                         </div>
                                     )
                                 }
@@ -121,20 +142,20 @@ const Header = () => {
                                             isLogin ? (
                                                 <Link to="/cart" className="text-decoration-none">
                                                     <Button className='d-flex align-items-center'>
-                                                        <MdOutlineShoppingCart className="cart-icon"/>
+                                                        <MdOutlineShoppingCart className="cart-icon" />
                                                         <div className="cart-text">
-                                                        <span className="cart-items">
-                                                            {cartData.totalItems} item
-                                                            {cartData.totalItems !== 1 && "s"}
-                                                        </span>
+                                                            <span className="cart-items">
+                                                                {cartData.totalItems} item
+                                                                {cartData.totalItems !== 1 && "s"}
+                                                            </span>
                                                             <span className="cart-price">₹{cartData.totalPrice}</span>
                                                         </div>
                                                     </Button>
                                                 </Link>
                                             ) : (
                                                 <Button className='cart-btn-disabled d-flex align-items-center'
-                                                        disabled>
-                                                    <MdOutlineShoppingCart className="cart-icon-disabled"/>
+                                                    disabled>
+                                                    <MdOutlineShoppingCart className="cart-icon-disabled" />
                                                     <div className="cart-text">
                                                         <span className="cart-disabled-text">My Cart</span>
                                                     </div>

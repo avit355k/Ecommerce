@@ -14,6 +14,7 @@ import API from "../../services/api";
 
 import { LazyLoadImage } from 'react-lazy-load-image-component';
 import 'react-lazy-load-image-component/src/effects/blur.css';
+import { showError, showSuccess } from "../../utils/toast";
 
 const StyledBreadcrumb = styled(Chip)(({ theme }) => ({
     backgroundColor: theme.palette.grey[100],
@@ -128,7 +129,7 @@ const Productupload = () => {
             });
 
             console.log("Product created:", res.data);
-            alert("Product created successfully!");
+            showSuccess("Product created successfully!");
             // Clear form after success
             setTitle("");
             setDescription("");
@@ -141,7 +142,7 @@ const Productupload = () => {
         } catch (error) {
             console.error("Error creating product:", error);
             console.log(error);
-            alert("Failed to create product");
+            showError("Failed to create product");
         }
     };
 

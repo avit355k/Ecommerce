@@ -3,11 +3,14 @@ import './App.css';
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 
-import {BrowserRouter, Route, Routes} from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { createContext, useEffect, useState } from 'react';
+import { Toaster } from "react-hot-toast";
+
 import Dashboard from './pages/Dashboard/index';
 import Header from './components/Header/index';
 import Sidebar from './components/Sidebar';
-import {createContext, useEffect, useState} from 'react';
+
 import Login from './pages/Login';
 import ProductDetails from "./pages/ProductDetails";
 import Productupload from "./pages/Productupload";
@@ -52,37 +55,42 @@ function App() {
 
     return (
         <BrowserRouter>
+            <Toaster
+                position="top-right"
+                reverseOrder={false}
+            />
+
 
             <Mycontext.Provider value={values}>
                 {
                     isHideSidebarHeader !== true &&
-                    <Header/>
+                    <Header />
                 }
                 <div className='main d-flex'>
                     {
                         isHideSidebarHeader !== true &&
                         <div className={`sidebarWrapper ${!isToggleSidebar ? 'toggle' : ''}`}>
-                            <Sidebar/>
+                            <Sidebar />
                         </div>
 
                     }
                     <div
                         className={`content ${isHideSidebarHeader === true && 'full'} ${!isToggleSidebar ? 'toggle' : ''}`}>
                         <Routes>
-                            <Route path="/login" exact={true} element={<Login/>}/>
+                            <Route path="/login" exact={true} element={<Login />} />
 
-                            <Route element={<ProtectedRoute/>}>
-                                <Route path="/" exact={true} element={<Dashboard/>}/>
-                                <Route path="/category/list" exact={true} element={<CategoryList/>}/>
-                                <Route path="/category/add" exact={true} element={<CategoryAdd/>}/>
-                                <Route path="/product/list" exact={true} element={<ProductList/>}/>
-                                <Route path="/product/details" exact={true} element={<ProductDetails/>}/>
-                                <Route path="/product/upload" exact={true} element={<Productupload/>}/>
-                                <Route path="/product/varient/:productId/add" exact={true} element={<VarientAdd/>}/>
-                                <Route path="/product/varient/list" exact={true} element={<VarientList/>}/>
-                                <Route path="/Orderlist" exact={true} element={<OrderList/>}/>
-                                <Route path="/banner/add" exact={true} element={<BannerAdd/>}/>
-                                <Route path="/banner/list" exact={true} element={<BannerList/>}/>
+                            <Route element={<ProtectedRoute />}>
+                                <Route path="/" exact={true} element={<Dashboard />} />
+                                <Route path="/category/list" exact={true} element={<CategoryList />} />
+                                <Route path="/category/add" exact={true} element={<CategoryAdd />} />
+                                <Route path="/product/list" exact={true} element={<ProductList />} />
+                                <Route path="/product/details" exact={true} element={<ProductDetails />} />
+                                <Route path="/product/upload" exact={true} element={<Productupload />} />
+                                <Route path="/product/varient/:productId/add" exact={true} element={<VarientAdd />} />
+                                <Route path="/product/varient/list" exact={true} element={<VarientList />} />
+                                <Route path="/Orderlist" exact={true} element={<OrderList />} />
+                                <Route path="/banner/add" exact={true} element={<BannerAdd />} />
+                                <Route path="/banner/list" exact={true} element={<BannerList />} />
 
                             </Route>
                         </Routes>
@@ -94,4 +102,4 @@ function App() {
 }
 
 export default App;
-export {Mycontext};
+export { Mycontext };

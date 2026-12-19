@@ -4,6 +4,7 @@ import Button from "@mui/material/Button";
 import {Link, useNavigate} from "react-router-dom";
 import API from "../../Services/api";
 import {mycontext} from "../../App";
+import { showSuccess } from '../../utils/toast';
 
 const MyAccount = () => {
 
@@ -77,7 +78,7 @@ const MyAccount = () => {
             setEditMode(false);
             setLoading(false);
 
-            alert("Profile updated successfully ");
+            showSuccess("Profile updated successfully ");
 
         } catch (error) {
             console.log("Update error:", error);

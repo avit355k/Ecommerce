@@ -8,6 +8,7 @@ import {IoCloseSharp, IoCloudUploadSharp} from "react-icons/io5";
 import {PiImageBrokenThin} from "react-icons/pi";
 import {LazyLoadImage} from "react-lazy-load-image-component";
 import "react-lazy-load-image-component/src/effects/blur.css";
+import { showError, showSuccess, showWarning } from '../../utils/toast';
 
 const BannerEdit = ({banner, onClose, onSuccess}) => {
 
@@ -78,7 +79,7 @@ const BannerEdit = ({banner, onClose, onSuccess}) => {
     const handleUpdate = async () => {
         try {
             if (!title || !categoryVal || !position) {
-                return alert("Please fill required fields");
+                return showWarning("Please fill required fields");
             }
 
             const formData = new FormData();
@@ -96,14 +97,14 @@ const BannerEdit = ({banner, onClose, onSuccess}) => {
                 headers: {"Content-Type": "multipart/form-data"}
             });
 
-            alert("Banner Updated Successfully");
+            showSuccess("Banner Updated Successfully");
 
             if (onSuccess) onSuccess();
             if (onClose) onClose();
 
         } catch (error) {
             console.error(error);
-            alert(error.message || "Update failed");
+            showError(error.message || "Update failed");
         }
     };
 

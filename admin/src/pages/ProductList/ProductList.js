@@ -11,6 +11,7 @@ import {useNavigate} from "react-router-dom";
 
 
 import ProductEdit from "../../components/ProductEdit/ProductEdit";
+import { showError, showSuccess, showWarning } from "../../utils/toast";
 
 const StyledBreadcrumb = styled(Chip)(({theme}) => ({
     backgroundColor: theme.palette.grey[100],
@@ -78,7 +79,7 @@ const ProductList = () => {
             setOpenEdit(true);
         } catch (err) {
             console.error(err);
-            alert("Failed to load product");
+            showWarning("Failed to load product");
         }
     };
 
@@ -89,10 +90,10 @@ const ProductList = () => {
         try {
             await API.delete(`/api/product/${id}`);
             fetchProducts();
-            alert("Product deleted successfully");
+            showSuccess("Product deleted successfully");
         } catch (err) {
             console.error(err);
-            alert("Delete failed");
+            showError("Delete failed");
         }
     };
 

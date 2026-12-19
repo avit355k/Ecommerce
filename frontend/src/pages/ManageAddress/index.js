@@ -1,6 +1,7 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {HiDotsVertical} from "react-icons/hi";
 import API from "../../Services/api";
+import { showError, showSuccess } from '../../utils/toast';
 
 const ManageAddress = () => {
 
@@ -79,10 +80,11 @@ const ManageAddress = () => {
             );
 
             setEditingId(null);
-            alert("Address updated successfully");
+            showSuccess("Address updated successfully");
 
         } catch (err) {
             console.error(err.response?.data || err.message);
+            showError(err.response?.data || err.message || "Failed to update address.");
         }
     };
     // Delete address
@@ -100,9 +102,10 @@ const ManageAddress = () => {
 
             setOpenMenu(null);
 
-            alert("Address deleted successfully.");
+            showSuccess("Address deleted successfully.");
         } catch (err) {
             console.error(err.response?.data || err.message);
+            showError(err.response?.data || err.message || "Failed to delete address.");
         }
     };
 
