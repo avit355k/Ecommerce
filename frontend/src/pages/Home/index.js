@@ -96,9 +96,10 @@ const Home = () => {
             <section className="homeProducts">
                 <div className="container">
                     <div className="row">
+                        
                         <div className="col-md-3 ">
-                            <div className="sticky">
-                                {banners.map((banner, index) => (
+                            <div className="sticky offerBanners">
+                                {banners.map((banner) => (
                                     <div className="banner mt-2" key={banner._id}>
                                         <Link
                                             to={`/${banner.redirect?.type}/${banner.redirect?.value}`}
@@ -119,7 +120,7 @@ const Home = () => {
 
                                 <div className="info w-75">
                                     <h3 className="mb-1 hd">Top Deals For You</h3>
-                                    <p className="">Do not miss the current offers</p>
+                                    <p className="">do not miss the current offers</p>
                                 </div>
                             </div>
 
@@ -206,7 +207,8 @@ const Home = () => {
                                     <h3 className="mb-1 hd">Featured Products</h3>
                                     <p>top featured products right now</p>
                                 </div>
-
+                                
+                                
                                 {featuredProducts.map(product => (
                                     <ProductItem key={product._id} product={product}/>
                                 ))

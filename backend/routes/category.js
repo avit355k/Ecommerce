@@ -86,7 +86,7 @@ router.get('/', async (req, res) => {
 
 // GET CATEGORY TREE (for navbar & mega menu)
 router.get("/tree/all", async (req, res) => {
-    const categories = await Category.find({isActive: true}).lean();
+    const categories = await Category.find({isActive: true}).sort({createdAt: 1}).lean();
 
     const buildTree = (parent = null) => {
         return categories

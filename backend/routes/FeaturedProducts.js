@@ -6,7 +6,7 @@ const Product = require("../models/product");
 //get Featured Products
 router.get("/", async (req, res) => {
     try {
-        const {limit = 10, minDiscount = 1} = req.query;
+        const {limit = 12, minDiscount = 1} = req.query;
 
         const products = await Product.aggregate([
             {

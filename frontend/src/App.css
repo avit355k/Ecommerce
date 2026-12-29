@@ -1353,6 +1353,36 @@ body {
     overflow: hidden;
 }
 
+/* Offer banners: mobile only (below Bootstrap's md breakpoint) */
+@media (max-width: 767.98px) {
+    .homeProducts .offerBanners {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        position: static;
+        /* cancels .sticky on mobile */
+        margin-bottom: 16px;
+        /* space above "Top Deals" */
+    }
+
+    .homeProducts .offerBanners .banner {
+        margin-top: 0 !important;
+        /* overrides Bootstrap's mt-2 */
+    }
+
+    .homeProducts .offerBanners .banner a {
+        display: block;
+    }
+
+    .homeProducts .offerBanners .banner img {
+        display: block;
+        height: auto;
+        aspect-ratio: 6 / 7;
+        /* equal heights, as in the reference */
+        object-fit: cover;
+        object-position: center top;
+    }
+}
 
 .hd {
     font-size: 20px;
@@ -1695,28 +1725,30 @@ body {
 }
 
 .product_row2 {
+    display: flex;
     flex-wrap: wrap;
     gap: 10px;
 }
 
 .product_row2 .productItem {
-    width: 24%;
+    width: calc((100% - 30px) / 4);
     overflow: hidden;
     border-right: 1px solid rgba(0, 0, 0, 0.6) !important;
 }
 
-/* Mobile view */
-@media (max-width: 768px) {
+/* tab view  */
+@media (max-width: 1024px) {
     .product_row2 .productItem {
-        width: 48%;
-        border-right: none;
+        width: calc((100% - 20px) / 3);
+        margin-bottom: 0;
     }
 }
 
+/* mobile view */
 @media (max-width: 480px) {
     .product_row2 .productItem {
-        width: 100%;
-        margin-bottom: 15px;
+        width: calc((100% - 10px) / 2);
+        margin-bottom: 0;
     }
 }
 
